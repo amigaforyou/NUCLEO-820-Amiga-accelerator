@@ -207,7 +207,7 @@ if such a program shows up.
 | `NucFlash` | 1.2 | `nucflash/` | Writes Kickstart images, the IDE ROM or a full flash image from the Amiga; backs up the flash |
 | `MapROM` | 1.0 | `maprom/` | Kickstart in RAM: copy the running one, load a file, switch off |
 | `NucMem` | 1.0 | `nucmem/` | Adds the bonus RAM at `$A00000` to the system |
-| `mkflash.py` | — | `V2_2026/` | Builds a 1 MB flash image for an external programmer |
+
 
 All Amiga tools are small position-independent 68020 programs assembled with
 GNU `as`; each folder has the source, the binary and a `build.txt`. `NucFlash`
