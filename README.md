@@ -1,3 +1,5 @@
+image/nucleo820.jpeg
+
 # Nucleo-820 — 68EC020 accelerator for the Amiga 500
 
 Nucleo-820 is an accelerator for the Amiga 500 that plugs into the side
