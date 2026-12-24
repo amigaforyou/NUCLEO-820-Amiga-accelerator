@@ -100,8 +100,6 @@ expansion port:
 - **68000 present** — E comes from the 68000, the board uses it for CIA cycles;
 - **68000 removed** — the board generates E and VMA itself.
 
-Without a 68000 the `/BG` line must not float: it needs a pull-up (R17 in the
-current schematic). Without the pull-up the Amiga may not start.
 
 ## DIP switch SW1
 
