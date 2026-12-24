@@ -249,11 +249,6 @@ It works from Kickstart 1.2 up and does nothing if the memory is already in
 the list. Return codes: 0 added or already there, 5 no bonus RAM window
 (older firmware or `BONUSRAM = 0`), 20 no Nucleo board found.
 
-### mkflash.py
-
-```
-python mkflash.py --img0 kick314.rom --lide lide-word.rom --img1 diag256.rom -o flash.bin
-```
 
 | Option | Action |
 |---|---|
@@ -266,82 +261,10 @@ python mkflash.py --img0 kick314.rom --lide lide-word.rom --img1 diag256.rom -o 
 
 Unused areas are filled with `$FF`.
 
-## CPLD firmware
-
-### Modules
-
-| File | Module | Function |
-|---|---|---|
-| `nucleo820_xc95288xl.v` | `nucleo820_144` | Top level: address decoding, data bus, registers, bus arbitration |
-| `fast.v` | `fastmem` | DRAM controller: Fast RAM, slow RAM and bonus windows, MapROM, CBR refresh |
-| `kickrom.v` | `kickrom` | Kickstart from flash, IDE boot ROM, flash write window |
-| `IDE.v` | `gayle` | IDE in Gayle or RIDE mode |
-| `autoconfig.v` | `autoconfig` | AUTOCONFIG for the Fast RAM board and the RIDE IDE board |
-| `m6800.v` | `amiga_bus` | 68000-style cycles on the Amiga bus, 6800 cycles (E/VMA) for the CIAs, 68000 detection |
-| `nucleo820_144.ucf` | — | Pin assignment for the current PCB |
-
-Signal names are explained in `NAMING.txt`; each source file starts with a
-history of the changes, step by step.
-
-### Build options
-
-Parameters at the top of `nucleo820_xc95288xl.v` (and `fast.v`):
-
-| Parameter | Default | Values |
-|---|---|---|
-| `IDE_MODE` | 2 | 0 = Gayle, 1 = RIDE, 2 = selected by SW1-3 |
-| `SLOWRAM` | 3 | `$C00000` window: 0 off, 1 = 512 KB, 2 = 1 MB, 3 = 1.5 MB |
-| `BONUSRAM` | 1 | `$A00000` window: 0 off, 1 = 1.5 MB, 2 = 1.875 MB (`$A00000–$BDFFFF`) |
-| `SLOW_EARLY`, `BONUS_EARLY` (`fast.v`) | 1 | 1 = reads from the window in 4 clocks, 0 = 5 clocks (shorter logic if timing gets tight) |
-| `CACHE_EN` | 1 | 0 disables the 68EC020 instruction cache in hardware (for tests) |
-
-### Building
-
-1. Open `Nucleo820_xc95288xl.xise` in Xilinx ISE 14.7 (device
-   XC95288XL-10-TQ144) and run *Implement Design*.
-2. Run `run_all.bat`: seven ISim test benches (Fast RAM, Gayle IDE, Amiga
-   bus, AUTOCONFIG, Kickstart ROM, bus arbitration, RIDE / whole CPLD); the
-   results are summarised in `tests_summary.txt`.
-3. Run `timing.bat` for the static timing report
-   (`nucleo820_144_html/tim/timing_report.htm`).
-4. Program `nucleo820_144.jed` through the JTAG header (for example with
-   iMPACT).
-
-Current firmware (step 22): 221 of 288 macrocells and 786 of 1440 product
-terms used; the shortest clock period is 29.2 ns against 35.2 ns at
-28.375 MHz, with no failing paths.
-
-## Status and known limits
-
-- Firmware step 22. Fast RAM, the 1.5 MB slow RAM window (games and demos),
-  Kickstart from flash, MapROM, RIDE-mode IDE and flashing with `NucFlash` work
-  on hardware. The bonus RAM window is new and has so far been checked in
-  simulation only.
-- Tested with Kickstart 3.1.4 (46.143) from flash.
-- The 68EC020 has a 24-bit address bus: 16 MB address space, no Zorro III.
-- IDE `IORDY` is only used by a Gayle-only build (`IDE_MODE = 0`); with the
-  default switch-selected mode the PIO4 timings are fixed.
-- Kickstart ROM images are not included; use your own legally obtained ROMs.
-
-## Repository layout
-
-| Path | Contents |
-|---|---|
-| `V2_2026/*.v`, `nucleo820_144.ucf`, `Nucleo820_xc95288xl.xise` | CPLD firmware and ISE project |
-| `V2_2026/test_*.v`, `run_*.bat`, `run_all.bat`, `timing.bat` | Test benches and scripts |
-| `V2_2026/mkflash.py` | Flash image builder |
-| `V2_2026/nucflash/`, `maprom/`, `nucmem/` | Amiga tools: source, binary, build notes |
-| `V2_2026/NAMING.txt` | Signal names |
-| `kicad_nucleo/A500_NUCLEO/` | Schematic and PCB (KiCad) |
-| `kicad_nucleo/*.kicad_sym`, `MC68EC020.pretty/` | Symbol and footprint libraries (68EC020, ICS570B, RTC-62421) |
 
 ## Credits
 
 - [`lide.device`](https://github.com/LIV2/lide.device) by Matt Harlum (LIV2),
   GPL-2.0-only. The RIDE mode of this board follows the register layout of his
-  [RIDE](https://github.com/LIV2/RIDE) board, so the driver works unchanged;
-  the bonus RAM idea also comes from RIDE.
+ 
 
-## License
-
-Not chosen yet.
