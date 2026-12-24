@@ -80,7 +80,6 @@ always stay on the Amiga bus.
 | Epson RTC-62421 + battery | Real-time clock |
 | 44-pin 2.0 mm header | IDE (2.5" drives, CF and SD adapters) |
 | 6-way DIP switch SW1 | Kickstart source and image, IDE mode, flash write enable |
-| JTAG header | CPLD programming |
 
 The board plugs into the 86-pin side expansion port of the A500. The CPU
 clock is derived from the motherboard clocks, so a PAL machine gives
@@ -208,7 +207,6 @@ if such a program shows up.
 | `MapROM` | 1.0 | `maprom/` | Kickstart in RAM: copy the running one, load a file, switch off |
 | `NucMem` | 1.0 | `nucmem/` | Adds the bonus RAM at `$A00000` to the system |
 
-
 All Amiga tools are small position-independent 68020 programs assembled with
 GNU `as`; each folder has the source, the binary and a `build.txt`. `NucFlash`
 and `NucMem` also come with a `vamos` test that runs the real binary against an
@@ -249,22 +247,9 @@ It works from Kickstart 1.2 up and does nothing if the memory is already in
 the list. Return codes: 0 added or already there, 5 no bonus RAM window
 (older firmware or `BONUSRAM = 0`), 20 no Nucleo board found.
 
-
-| Option | Action |
-|---|---|
-| `--img0 <file>` | Kickstart 256 or 512 KB into image 0 |
-| `--img1 <file>` | Kickstart 256 KB into image 1 |
-| `--lide <file>` | `lide-word.rom` at `$80000`, four times (checks that it is the 16-bit build) |
-| `--base <file>` | Start from an existing 1 MB image (e.g. a `NUCFLASH READ` backup) and replace only what is given |
-| `--swap` | Swap the bytes of every word, for programmers that expect the low byte first |
-| `-o <file>` | Output image (required) |
-
-Unused areas are filled with `$FF`.
-
-
 ## Credits
 
 - [`lide.device`](https://github.com/LIV2/lide.device) by Matt Harlum (LIV2),
-  GPL-2.0-only. The RIDE mode of this board follows the register layout of his
- 
+  [RIDE](https://github.com/LIV2/RIDE) board, so the driver works unchanged;
+  the bonus RAM idea also comes from RIDE.
 
