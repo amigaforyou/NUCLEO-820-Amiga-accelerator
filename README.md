@@ -1,4 +1,6 @@
-![Nucleo-820](image/nucleo820.jpeg)
+![Nucleo-820](image/nucleo_820.jpeg)
+
+![Nucleo-820](image/nucleo_820_1.jpeg)
 
 
 # Nucleo-820 — 68EC020 accelerator for the Amiga 500
