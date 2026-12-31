@@ -86,7 +86,7 @@ always stay on the Amiga bus.
 | 74HCT245 | IDE data buffers |
 | Epson RTC-62421 + battery | Real-time clock |
 | 44-pin 2.0 mm header | IDE (2.5" drives, CF and SD adapters) |
-| 6-way DIP switch SW1 | Kickstart source and image, IDE mode, flash write enable |
+| 6-way DIP switch SW1 | Kickstart source and image, IDE mode, slow RAM window, clock, flash write enable |
 
 The board plugs into the 86-pin side expansion port of the A500. The CPU
 clock is derived from the motherboard clocks, so a PAL machine gives
@@ -195,13 +195,13 @@ fit this board, and `NucFlash` refuses to write it.
 
 | Window | Size | How it gets into the system |
 |---|---|---|
-| `$C00000–$D7FFFF` | 1.5 MB (`SLOWRAM` 0 / 512 KB / 1 MB / 1.5 MB) | Kickstart finds it at boot, like trapdoor RAM |
+| `$C00000–$D7FFFF` | 1.5 MB (`SLOWRAM` 0 / 512 KB / 1 MB / 1.5 MB), on/off with SW1-4 | Kickstart finds it at boot, like trapdoor RAM |
 | `$A00000–$B7FFFF` | 1.5 MB (`BONUSRAM` 0 / 1.5 MB / 1.875 MB) | `NucMem` in `S:Startup-Sequence` |
 
 Both windows are 32-bit and as fast as the Fast RAM. With the slow RAM window
-on, a memory board in the A500 trapdoor is hidden; remove it or switch it
-off. Programs that boot from a floppy see the `$C00000` memory but not the
-bonus RAM, because `NucMem` has not run yet.
+on, a memory board in the A500 trapdoor is hidden; turn SW1-4 off to use the
+trapdoor memory instead. Programs that boot from a floppy see the `$C00000`
+memory but not the bonus RAM, because `NucMem` has not run yet.
 
 On the A500 the whole `$A00000–$BFFFFF` range belongs to the CIAs (most of it
 as mirrors). Software that accesses a CIA through a mirror inside
