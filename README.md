@@ -1,3 +1,5 @@
+![Nucleo-820](image/nucleo_820_2.jpeg)
+
 ![Nucleo-820](image/nucleo_820.jpeg)
 
 ![Nucleo-820](image/nucleo_820_1.jpeg)
@@ -105,7 +107,7 @@ expansion port:
 
 ## DIP switch SW1
 
-ON closes the line to ground. Switches 1–3 are read at reset (power-on or
+ON closes the line to ground. Switches 1–5 are read at reset (power-on or
 Ctrl-Amiga-Amiga), so they can be changed while the machine runs and take
 effect after the next reset. Switch 6 acts at once.
 
@@ -114,11 +116,15 @@ effect after the next reset. Switch 6 acts at once.
 | 1 | `ROM_SEL` | Kickstart from flash | Kickstart from the motherboard ROM (emergency boot) |
 | 2 | `IMG_SEL` | Image 0 (flash `$00000`) | Image 1 (flash `$C0000`) |
 | 3 | `IDE_SEL` | IDE in RIDE mode (`lide.device` from flash) | IDE in Gayle mode (`scsi.device` from Kickstart) |
-| 4 | — | reserved | — |
-| 5 | — | reserved | — |
+| 4 | `SLOW_SEL` | No slow RAM window: `$C00000` goes to the Amiga bus (trapdoor memory) | Slow RAM window at `$C00000` (1.5 MB) |
+| 5 | `RTC_SEL` | Clock on the board off: `$DC0000` goes to the Amiga bus (trapdoor clock, if any) | Clock on the board |
 | 6 | `FL_WR_E1` | Flash write disabled in hardware | Flash write enabled (needed by `NucFlash`) |
 
 Turn SW1-6 off after flashing, so no program can damage the flash by accident.
+
+With an A501 or another trapdoor expansion, turn off SW1-4 (the expansion has
+its own memory at `$C00000`) and, if it has a clock, SW1-5 too; otherwise the
+board and the expansion answer the same addresses.
 
 ## Kickstart and flash
 
