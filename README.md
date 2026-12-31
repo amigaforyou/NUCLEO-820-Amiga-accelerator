@@ -52,9 +52,9 @@ Addresses the board answers itself. Everything else goes to the Amiga bus as
 |---|---|---|---|
 | `$200000–$9FFFFF` | 8 MB | Fast RAM (AUTOCONFIG Zorro II) | 32-bit |
 | `$A00000–$B7FFFF` | 1.5 MB | Bonus RAM (`BONUSRAM = 1`), added by `NucMem` | 32-bit |
-| `$C00000–$D7FFFF` | 1.5 MB | Slow RAM window (`SLOWRAM = 3`), found by Kickstart | 32-bit |
+| `$C00000–$D7FFFF` | 1.5 MB | Slow RAM window (`SLOWRAM = 3`, SW1-4 on), found by Kickstart | 32-bit |
 | `$DA0000–$DAFFFF`, `$DE0000–$DE7FFF` | — | IDE in Gayle mode | 16-bit |
-| `$DC0000–$DCFFFF` | — | RTC-62421 clock on the board | 16-bit, 7 MHz cycle |
+| `$DC0000–$DCFFFF` | — | RTC-62421 clock on the board (SW1-5 on) | 16-bit, 7 MHz cycle |
 | `$E00000–$E7FFFF` | 512 KB | Flash write window (only while `NucFlash` enables it) | 16-bit |
 | `$E80000–$E8FFFF` | — | AUTOCONFIG, until the boards are configured | 16-bit |
 | `$E90000–$EFFFFF` | 128 KB | IDE board in RIDE mode (base given by the system, usually `$EA0000`) | 16-bit |
